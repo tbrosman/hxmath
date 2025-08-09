@@ -732,18 +732,22 @@ abstract Vector2(Vector2Type) from Vector2Type to Vector2Type
         
         var cosAngle = Math.cos(angle);
         var sinAngle = Math.sin(angle);
-        var dx = self.x;
-        var dy = self.y;
 
         if (pivot != null)
         {
-            dx = self.x - pivot.x;
-            dy = self.y - pivot.y;
+            var dx = self.x - pivot.x;
+            var dy = self.y - pivot.y;
+            self.x = dx * cosAngle - dy * sinAngle + pivot.x;
+            self.y = dx * sinAngle + dy * cosAngle + pivot.y;
+        } 
+        else 
+        {
+            var dx = self.x;
+            var dy = self.y;
+            self.x = dx * cosAngle - dy * sinAngle;
+            self.y = dx * sinAngle + dy * cosAngle;
         }
-        
-        self.x = dx * cosAngle - dy * sinAngle + pivot.x;
-        self.y = dx * sinAngle + dy * cosAngle + pivot.y;
-        
+
         return self;
     }
     
